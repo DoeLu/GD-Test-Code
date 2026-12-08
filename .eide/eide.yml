@@ -1,0 +1,161 @@
+version: "4.1"
+name: H757_Test
+type: ARM
+deviceName: GD32H757ZM
+packDir: .pack/GigaDevice/GD32H7xx_DFP.1.5.0
+srcDirs:
+  - Firmware
+  - gcc_startup
+  - inc
+  - ldscripts
+  - openocd_gdlink
+  - src
+virtualFolder:
+  name: <virtual_root>
+  files: []
+  folders: []
+dependenceList: []
+outDir: build
+miscInfo:
+  uid: 9e1c1f76c8c095be4391007d75e742dd
+targets:
+  GD_ARM_MCU_Debug:
+    cppPreprocessAttrs:
+      defineList:
+        - GD32H73X_75X
+        - GD_ECLIPSE_GCC
+        - USE_STDPERIPH_DRIVER
+        - GD32H7XX
+        - GD32H7XXZ
+      incList:
+        - .
+        - Firmware/CMSIS
+        - Firmware/CMSIS/GD/GD32H73x_75x/Include
+        - Firmware/GD32H73x_75x_standard_peripheral/Include
+        - inc
+      libList:
+        - ldscripts
+    excludeList:
+      - src/gd32h759i_eval.c
+    settings: {}
+    toolchain: GCC
+    toolchainConfigMap:
+      GCC:
+        archExtensions: ""
+        cpuType: Cortex-M7
+        floatingPointHardware: none
+        options:
+          version: 5
+          afterBuildTasks: []
+          asm-compiler:
+            ASM_FLAGS: -DGD32H73X_75X -DGD_ECLIPSE_GCC -DUSE_STDPERIPH_DRIVER
+          beforeBuildTasks: []
+          c/cpp-compiler:
+            language-c: c11
+            language-cpp: c++11
+            one-elf-section-per-data: true
+            one-elf-section-per-function: true
+            optimization: level-1
+            warnings: all-warnings
+          global:
+            $float-abi-type: hard
+            arm-thumb-mode: thumb
+            misc-control: -O0 -fmessage-length=0 -fsigned-char -ffunction-sections -fdata-sections -g3
+            not-use-syscalls: true
+            output-debug-info: enable
+            use-newlib-nano: true
+          linker:
+            $outputTaskExcludes:
+              - .bin
+            $toolName: auto
+            LD_FLAGS: -T gd32h73x_75x_flash.ld
+            output-format: elf
+            remove-unused-input-sections: true
+        scatterFilePath: ""
+        storageLayout:
+          RAM: []
+          ROM: []
+        useCustomScatterFile: true
+    uploadConfigMap:
+      JLink:
+        baseAddr: ""
+        bin: ""
+        cpuInfo:
+          cpuName: "null"
+          vendor: "null"
+        otherCmds: ""
+        proType: 1
+        speed: 8000
+      OpenOCD:
+        baseAddr: "0x08000000"
+        bin: ""
+        interface: cmsis-dap
+        target: openocd_gdlink_gd32h7xx
+    uploader: OpenOCD
+  GD_ARM_MCU_Release:
+    cppPreprocessAttrs:
+      defineList:
+        - GD32H73X_75X
+        - GD_ECLIPSE_GCC
+        - USE_STDPERIPH_DRIVER
+      incList:
+        - Firmware/CMSIS
+        - Firmware/CMSIS/GD/GD32H73x_75x/Include
+        - Firmware/GD32H73x_75x_standard_peripheral/Include
+        - inc
+      libList:
+        - ldscripts
+    excludeList: []
+    settings: {}
+    toolchain: GCC
+    toolchainConfigMap:
+      GCC:
+        archExtensions: ""
+        cpuType: Cortex-M3
+        floatingPointHardware: none
+        options:
+          version: 5
+          afterBuildTasks: []
+          asm-compiler:
+            ASM_FLAGS: -DGD32H73X_75X -DGD_ECLIPSE_GCC -DUSE_STDPERIPH_DRIVER
+          beforeBuildTasks: []
+          c/cpp-compiler:
+            CXX_FLAGS: ""
+            C_FLAGS: ""
+            language-c: c11
+            language-cpp: c++11
+            one-elf-section-per-data: true
+            one-elf-section-per-function: true
+            optimization: level-debug
+            warnings: all-warnings
+          global:
+            $float-abi-type: hard
+            misc-control:
+              - -O0 -fmessage-length=0 -fsigned-char -ffunction-sections -fdata-sections
+              - -g
+            not-use-syscalls: true
+            output-debug-info: enable
+            use-newlib-nano: true
+          linker:
+            $outputTaskExcludes:
+              - .bin
+            LD_FLAGS: gd32h73x_75x_flash.ld
+            LIB_FLAGS: ""
+            output-format: elf
+            remove-unused-input-sections: true
+        scatterFilePath: ""
+        storageLayout:
+          RAM: []
+          ROM: []
+        useCustomScatterFile: true
+    uploadConfigMap:
+      JLink:
+        baseAddr: ""
+        bin: ""
+        cpuInfo:
+          cpuName: "null"
+          vendor: "null"
+        otherCmds: ""
+        proType: 1
+        speed: 8000
+    uploader: JLink
